@@ -142,15 +142,13 @@ function App() {
 						</span>
 
 						<ul>
+							<li>Created content scanning tool to find ADA issues with Claude and Playwright</li>
 							<li>Lead overhaul of WCAG 2.2 compliance in React front-end</li>
 							<li>
 								Developed Power BI connector to integrate with SQL and MongoDB
 							</li>
 							<li>Assisted in major upgrade of back-end framework and CMS</li>
 							<li>Routinely developed new major UI components with React</li>
-							<li>
-								Routinely participated in design and feature review process
-							</li>
 							<li>Participated in on call rotation</li>
 						</ul>
 
