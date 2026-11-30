@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"] # Change to your target branch (e.g., master, production)
+    branches: ["main"]
   workflow_dispatch: # Allows manual runs from the Actions tab
 
 permissions:
@@ -24,18 +24,24 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      # --- Optional: Add build steps for Node/frameworks ---
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4 # version comes from packageManager in package.json
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
+          cache: 'pnpm'
 
-      - name: Install & Build
-        run: |
-          npm ci
-          npm run build
-      # ----------------------------------------------------
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm run build
+        env:
+          # CRA treats warnings as errors when CI=true; Bootstrap's inline SVGs
+          # trigger svgo minifier warnings that would otherwise fail the build.
+          CI: false
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -43,8 +49,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Change to './dist', './build', or '.' (if using plain HTML with no build step)
-          path: './dist'
+          path: './build'
 
       - name: Deploy to GitHub Pages
         id: deployment
